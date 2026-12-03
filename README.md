@@ -48,6 +48,12 @@ Redeploy after setting the variables. Never prefix these settings with VITE_ or 
 
 Other service/contact forms retain their existing `VITE_LEAD_ENDPOINT` integration and explicit email handoff when that endpoint is unset.
 
+## Solar load planner
+
+The homepage and `/services/solar-inverter#solar-calculator` include a guided appliance/total-load calculator. It plans usage across a 24-hour day and estimates continuous inverter kW, nominal battery kWh and a 550 W panel count. The visible assumptions are 25% inverter headroom, 90% inverter efficiency, 80% usable battery capacity, 75% solar yield and an adjustable peak sun hour assumption (default 4). This is a preliminary estimate for team review, not a guarantee of continuous power. Motor starting surges, site conditions and equipment compatibility require assessment. Battery sizing covers a day without solar input; array sizing replaces a normal day's energy, not simultaneous full battery recovery.
+
+Quote requests use `/api/solar`, or the existing `VITE_LEAD_ENDPOINT` when configured. The Vercel endpoint recalculates the submitted inputs and emails the load schedule, solution and customer details to info@247techpro.com.ng using the same server-only SMTP settings as repairs. No automatic pricing is provided. Delivery errors preserve the form and offer a downloadable email copy. Vite alone does not run this endpoint; production delivery requires the Vercel functions and SMTP configuration. Calculation/API tests mock email; Playwright tests mock the endpoint and send no real enquiries.
+
 No WhatsApp account, prices, company metrics, customer testimonials or additional services have been invented.
 
 ## Assets and motion

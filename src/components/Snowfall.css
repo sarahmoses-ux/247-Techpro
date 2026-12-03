@@ -1,0 +1,10 @@
+.snowfall{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+.snowfall-flake{position:absolute;top:-35px;color:#fff;line-height:1;text-shadow:0 0 2px #4e8cab,0 1px 3px #16445d55;opacity:var(--snow-opacity);animation:snowfall-drift linear infinite;pointer-events:none}
+.snowfall-paused .snowfall-flake{animation-play-state:paused}
+.snow-toggle{position:fixed;bottom:18px;left:18px;z-index:91;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid #c8dce7;border-radius:24px;background:#fff;color:#214b61;box-shadow:0 3px 14px #102b3b14;font:inherit;font-size:.875rem;cursor:pointer}
+.snow-toggle:hover{background:#edf6fa}.snow-toggle:focus-visible{outline:3px solid #087cad;outline-offset:3px}
+@keyframes snowfall-drift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--snow-drift),calc(100vh + 70px),0) rotate(260deg)}}
+@supports(height:100dvh){@keyframes snowfall-drift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(var(--snow-drift),calc(100dvh + 70px),0) rotate(260deg)}}}
+@media(max-width:600px){.snowfall-flake:nth-child(n+17){display:none}.snow-toggle{bottom:12px;left:12px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.snowfall,.snow-toggle{display:none}.snowfall-flake{animation:none}}
+@media print{.snowfall,.snow-toggle{display:none}}

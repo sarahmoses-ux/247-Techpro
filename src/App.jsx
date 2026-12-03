@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Navbar from './components/TechNavbar';
+import Snowfall from './components/Snowfall';
 import Footer from './components/TechFooter';
 import Hero from './sections/HeroVideo';
 import RequestSolution from './sections/RequestSolution';
+import SolarCalculator from './sections/SolarCalculator';
 import Contact from './sections/Contact';
 import { ValueStrip, ServiceGrid, Categories, HelpSelector, WhyChoose, FeatureSections, WorkProcess, TechFAQ, BrandCTA } from './sections/TechnologyContent';
 import ServicePage from './pages/ServicePage';
@@ -15,7 +17,7 @@ import { setMetadata } from './utils/seo';
 import useEntranceMotion from './hooks/useEntranceMotion';
 import './motion.css';
 import './pages/pages.css';
-export default function App(){return <BrowserRouter><Website/></BrowserRouter>}
+export default function App(){return <BrowserRouter><Snowfall/><Website/></BrowserRouter>}
 function Website(){
   const location = useLocation();
   useEntranceMotion(location.pathname);
@@ -38,7 +40,7 @@ function Website(){
     return () => cancelAnimationFrame(frame);
   }, [location.pathname, location.hash]);
   return <><a className="skip-link" href="#main">Skip to content</a><Navbar/><main id="main" tabIndex={-1}><Routes>
-<Route path="/" element={<><Hero/><ValueStrip/><ServiceGrid/><Categories/><HelpSelector/><WhyChoose/><FeatureSections/><WorkProcess/><RequestSolution/><TechFAQ/><Contact/></>}/>
+<Route path="/" element={<><Hero/><ValueStrip/><ServiceGrid/><Categories/><HelpSelector/><WhyChoose/><FeatureSections/><SolarCalculator/><WorkProcess/><RequestSolution/><TechFAQ/><Contact/></>}/>
 <Route path="/about" element={<><PageHeader eyebrow="ABOUT 247TECHPRO" title="One technology partner. Built around you.">247TECHPRO is a multi-service technology solutions company serving businesses, organizations and individuals. We connect software, IT infrastructure, energy, security and smart technology with practical implementation and support.</PageHeader><WhyChoose/><Categories/><WorkProcess/><BrandCTA/></>}/>
 <Route path="/services" element={<><PageHeader eyebrow="OUR SERVICES" title="Practical technology. Real possibilities.">Explore eight services, connected by one approach: understanding your needs and helping you implement the right solution.</PageHeader><ServiceGrid/><BrandCTA/></>}/>
 <Route path="/services/:serviceId" element={<ServicePage/>}/>
